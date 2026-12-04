@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SMARTZONE | Smartphones, Refurbished & Accessories</title>
+  <!-- Google Fonts: Cinzel for Luxury Headers, Plus Jakarta Sans for Modern UI -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <span><i class="fa-solid fa-crown gold-text"></i> Free Insured Express Delivery on Orders Above ₹15,000 | Certified 32-Point Refurbished Checks</span>
+      <div class="top-bar-links">
+        <a href="#" data-nav="exchange">Exchange Value</a>
+        <a href="#" data-nav="repair">Repair Lab</a>
+        <a href="#" data-nav="admin"><i class="fa-solid fa-lock"></i> Admin Portal</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Sticky Header & Navigation -->
+  <header class="main-header">
+    <div class="container header-grid">
+      <!-- Brand Logo -->
+      <a href="#" class="brand-logo" data-nav="home">
+        <span class="logo-icon"><i class="fa-solid fa-mobile-screen-button"></i></span>
+        <div>
+          <h1>SMARTZONE</h1>
+          <small>FLAGSHIP & CERTIFIED STORE</small>
+        </div>
+      </a>
+
+      <!-- Global Live Search Bar -->
+      <div class="search-wrapper">
+        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+        <input type="text" id="globalSearchInput" placeholder="Search iPhone 16 Pro, Galaxy S24 Ultra, OnePlus, Chargers..." autocomplete="off" />
+        <button id="clearSearchBtn" class="clear-search hidden" title="Clear Search"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <!-- User Action Controls -->
+      <div class="header-actions">
+        <button class="action-btn" id="openCompareBtn" title="Compare Devices">
+          <i class="fa-solid fa-code-compare"></i>
+          <span class="badge" id="compareCount">0</span>
+          <span class="btn-label">Compare</span>
+        </button>
+        <button class="action-btn" id="openWishlistBtn" title="Wishlist">
+          <i class="fa-regular fa-heart"></i>
+          <span class="badge" id="wishlistCount">0</span>
+          <span class="btn-label">Wishlist</span>
+        </button>
+        <button class="action-btn cart-trigger" id="openCartBtn" title="Shopping Cart">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="badge" id="cartCount">0</span>
+          <span class="btn-label">Cart</span>
+        </button>
+        <button class="mobile-menu-toggle" id="mobileMenuBtn" aria-label="Menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Primary Navigation Bar -->
+    <nav class="primary-nav" id="primaryNav">
+      <div class="container nav-container">
+        <ul class="nav-list">
+          <li><a href="#" class="nav-link active" data-nav="home">Home</a></li>
+          <li><a href="#" class="nav-link" data-nav="catalog" data-cat="All">All Products</a></li>
+          <li><a href="#" class="nav-link" data-nav="preowned">Second Hand & Refurbished <span class="nav-pill">HOT</span></a></li>
+          <li class="dropdown">
+            <a href="#" class="nav-link">Categories <i class="fa-solid fa-chevron-down"></i></a>
+            <div class="dropdown-menu" id="categoryDropdown">
+              <!-- Populated dynamically via JS -->
+            </div>
+          </li>
+          <li><a href="#" class="nav-link" data-nav="services">Services & Repair</a></li>
+          <li><a href="#" class="nav-link" data-nav="exchange">Exchange Offer</a></li>
+          <li><a href="#" class="nav-link" data-nav="about">About & Reviews</a></li>
+          <li><a href="#" class="nav-link" data-nav="contact">Contact & FAQ</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ==================== MAIN SPA VIEWPORT ==================== -->
+  <main id="appMain">
+
+    <!-- 1. HOME VIEW -->
+    <section id="view-home" class="page-view active">
+      <!-- Hero Banner -->
+      <div class="hero-section">
+        <div class="container hero-grid">
+          <div class="hero-content">
+            <div class="hero-badge"><i class="fa-solid fa-sparkles"></i> 2026 FLAGSHIP COLLECTION</div>
+            <h2>Engineered Perfection.<br><span class="gold-gradient-text">Curated in Black & Gold.</span></h2>
+            <p>Discover brand-new global flagships, certified 32-point inspected pre-owned devices, and studio-grade mobile accessories with instant doorstep exchange.</p>
+            <div class="hero-cta-group">
+              <button class="btn btn-gold" data-nav="catalog" data-cat="New Mobiles">Explore Flagships <i class="fa-solid fa-arrow-right"></i></button>
+              <button class="btn btn-outline-gold" data-nav="preowned">Certified Refurbished</button>
+              <a href="https://wa.me/919876543210?text=Hello%20SmartZone,%20I%20would%20like%20to%20enquire%20about%20latest%20smartphones." target="_blank" class="btn btn-whatsapp">
+                <i class="fa-brands fa-whatsapp"></i> WhatsApp Concierge
+              </a>
+            </div>
+            <div class="hero-metrics">
+              <div><strong>100%</strong><span>Genuine Seal</span></div>
+              <div><strong>12 Mo.</strong><span>Refurb Warranty</span></div>
+              <div><strong>30 Min</strong><span>Express Repair</span></div>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <div class="hero-glow"></div>
+            <img src="https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=900&q=85" alt="Flagship Titanium Smartphone" class="hero-phone-img" />
+            <div class="floating-spec-card">
+              <span class="gold-text"><i class="fa-solid fa-microchip"></i> A18 Pro / Snapdragon 8 Elite</span>
+              <small>In Stock • Ready for Instant Dispatch</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Brand Showcase Strip -->
+      <div class="brands-strip">
+        <div class="container">
+          <p class="strip-title">OFFICIAL PARTNER & MULTI-BRAND SHOWROOM</p>
+          <div class="brand-pills" id="homeBrandStrip">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Category Visual Grid -->
+      <div class="section-block container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">COMPLETE ECOSYSTEM</span>
+            <h3>Shop by Category</h3>
+          </div>
+          <button class="btn btn-text" data-nav="catalog" data-cat="All">View All 12 Categories <i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+        <div class="category-grid" id="homeCategoryGrid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Special Offers Banner -->
+      <div class="container">
+        <div class="promo-banner">
+          <div class="promo-text">
+            <span class="promo-tag">LIMITED SMARTZONE DEAL</span>
+            <h3>Upgrade & Save Up to ₹18,000 Extra on Exchange</h3>
+            <p>Trade in your old smartphone for instant cash credit + zero down-payment EMI on Apple, Samsung, OnePlus & Google Pixel.</p>
+          </div>
+          <div class="promo-actions">
+            <button class="btn btn-gold" data-nav="exchange">Calculate Exchange Value</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Products -->
+      <div class="section-block container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">EDITOR'S CHOICE</span>
+            <h3>Featured Flagships & Gear</h3>
+          </div>
+          <button class="btn btn-text" data-nav="catalog" data-cat="All">Browse All <i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+        <div class="product-grid" id="featuredProductsGrid"></div>
+      </div>
+
+      <!-- Latest Launches -->
+      <div class="section-block container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">JUST ARRIVED</span>
+            <h3>Latest Launches</h3>
+          </div>
+          <button class="btn btn-text" data-nav="catalog" data-cat="New Mobiles">See All New Mobiles <i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+        <div class="product-grid" id="latestLaunchesGrid"></div>
+      </div>
+
+      <!-- Best Sellers -->
+      <div class="section-block container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">MOST LOVED</span>
+            <h3>Customer Best Sellers</h3>
+          </div>
+          <button class="btn btn-text" data-nav="catalog" data-cat="All">Shop Best Sellers <i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+        <div class="product-grid" id="bestSellersGrid"></div>
+      </div>
+    </section>
+
+    <!-- 2. CATALOG & FILTERED STORE VIEW -->
+    <section id="view-catalog" class="page-view hidden">
+      <div class="container section-block">
+        <div class="catalog-top-bar">
+          <div>
+            <span class="eyebrow">CURATED INVENTORY</span>
+            <h2 id="catalogHeading">All Products</h2>
+            <p id="catalogSubtext" class="muted-text">Showing all authentic smartphones, refurbished units, and accessories.</p>
+          </div>
+          <div class="sort-controls">
+            <label for="sortSelect">Sort By:</label>
+            <select id="sortSelect" class="form-control">
+              <option value="featured">Featured First</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="discount">Highest Discount %</option>
+              <option value="rating">Top Customer Rating</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="catalog-layout">
+          <!-- Sidebar Filters -->
+          <aside class="filter-sidebar">
+            <div class="filter-header">
+              <h4><i class="fa-solid fa-sliders"></i> Filters</h4>
+              <button id="resetFiltersBtn" class="btn-link">Reset All</button>
+            </div>
+
+            <div class="filter-group">
+              <h5>Category</h5>
+              <div id="filterCategories" class="filter-options-list"></div>
+            </div>
+
+            <div class="filter-group">
+              <h5>Brand</h5>
+              <div id="filterBrands" class="filter-options-list"></div>
+            </div>
+
+            <div class="filter-group">
+              <h5>Max Price: <span id="priceRangeVal" class="gold-text">₹2,00,000</span></h5>
+              <input type="range" id="priceRangeSlider" min="500" max="200000" step="500" value="200000" class="gold-slider" />
+              <div class="range-labels">
+                <span>₹500</span>
+                <span>₹2,00,000</span>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Product Grid Results -->
+          <div class="catalog-results">
+            <div class="results-meta">
+              <span id="resultsCountText">0 products found</span>
+            </div>
+            <div class="product-grid" id="catalogProductsGrid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. DEDICATED SECOND HAND & REFURBISHED HUB -->
+    <section id="view-preowned" class="page-view hidden">
+      <div class="container section-block">
+        <div class="preowned-hero">
+          <span class="eyebrow">SMARTZONE CERTIFIED PRE-OWNED</span>
+          <h2>Second Hand & Refurbished Flagships</h2>
+          <p>Every pre-owned device passes a 32-point hardware & diagnostic inspection, includes verified battery health metrics, original bill verification, and up to 12 months SmartZone Gold Warranty.</p>
+          <div class="grade-legend">
+            <div class="grade-card">
+              <span class="grade-badge superb">GRADE A+ (SUPERB)</span>
+              <p>Zero visible scratches, 90%+ Battery Health, Full Box & Accessories.</p>
+            </div>
+            <div class="grade-card">
+              <span class="grade-badge mint">GRADE A (MINT)</span>
+              <p>Microscopic wear only, 85%+ Battery Health, Certified Charger included.</p>
+            </div>
+            <div class="grade-card">
+              <span class="grade-badge good">SECOND HAND (VALUE)</span>
+              <p>100% functional original hardware, 80%+ Battery Health, 6-Month Warranty.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="filter-tabs" id="preownedTabs">
+          <button class="tab-btn active" data-preowned-filter="ALL">All Certified Units</button>
+          <button class="tab-btn" data-preowned-filter="Refurbished Mobiles">Refurbished Mobiles</button>
+          <button class="tab-btn" data-preowned-filter="Second Hand Mobiles">Second Hand Mobiles</button>
+        </div>
+
+        <div class="product-grid" id="preownedProductsGrid"></div>
+      </div>
+    </section>
+
+    <!-- 4. PRODUCT DETAIL PAGE (PDP) -->
+    <section id="view-product-detail" class="page-view hidden">
+      <div class="container section-block">
+        <button class="btn btn-text mb-20" id="backFromDetailBtn"><i class="fa-solid fa-arrow-left"></i> Back to Store</button>
+        <div id="productDetailContainer"></div>
+      </div>
+    </section>
+
+    <!-- 5. SERVICES & MOBILE REPAIRING -->
+    <section id="view-services" class="page-view hidden">
+      <div class="container section-block">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">PRECISION HARDWARE LAB</span>
+            <h2>Services & Express Mobile Repairing</h2>
+          </div>
+        </div>
+        <div class="services-grid">
+          <div class="service-card">
+            <i class="fa-solid fa-mobile-screen gold-text"></i>
+            <h4>Original OLED / AMOLED Display Replacement</h4>
+            <p>Factory-calibrated TrueTone & 120Hz display assemblies installed in 45 minutes with water-resistance resealing.</p>
+            <span class="price-tag">Starting ₹2,499</span>
+          </div>
+          <div class="service-card">
+            <i class="fa-solid fa-battery-full gold-text"></i>
+            <h4>High-Cycle Genuine Battery Swap</h4>
+            <p>Restore 100% peak performance capability with zero-cycle OEM batteries backed by a 6-month replacement warranty.</p>
+            <span class="price-tag">Starting ₹1,299</span>
+          </div>
+          <div class="service-card">
+            <i class="fa-solid fa-microchip gold-text"></i>
+            <h4>Motherboard & Chip-Level Micro-Soldering</h4>
+            <p>Advanced liquid damage recovery, FaceID/TouchID repair, charging IC, and audio IC diagnostics.</p>
+            <span class="price-tag">Free Diagnostics</span>
+          </div>
+          <div class="service-card">
+            <i class="fa-solid fa-shield-halved gold-text"></i>
+            <h4>Data Transfer & Extended Protection</h4>
+            <p>Encrypted iOS-to-Android or device-to-device cloning plus 1-year accidental & liquid protection plans.</p>
+            <span class="price-tag">Starting ₹499</span>
+          </div>
+        </div>
+
+        <div class="form-panel mt-40">
+          <h3>Book a Doorstep or In-Store Repair</h3>
+          <form id="repairBookingForm" class="grid-form">
+            <input type="text" id="repName" class="form-control" placeholder="Your Full Name" required />
+            <input type="tel" id="repPhone" class="form-control" placeholder="WhatsApp / Mobile Number" required />
+            <input type="text" id="repModel" class="form-control" placeholder="Device Brand & Model (e.g., iPhone 14 Pro)" required />
+            <select id="repIssue" class="form-control">
+              <option value="Broken Screen / Glass">Broken Screen / Glass</option>
+              <option value="Battery Draining Fast">Battery Draining Fast</option>
+              <option value="Charging Port / Speaker">Charging Port / Speaker</option>
+              <option value="Water Damage / Dead Phone">Water Damage / Dead Phone</option>
+            </select>
+            <button type="submit" class="btn btn-gold">Book Repair & Send via WhatsApp</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. EXCHANGE OFFERS -->
+    <section id="view-exchange" class="page-view hidden">
+      <div class="container section-block">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">INSTANT UPGRADE PROGRAM</span>
+            <h2>Smart Exchange Value Estimator</h2>
+          </div>
+        </div>
+        <div class="exchange-box">
+          <div class="exchange-form-side">
+            <h3>Get an Instant Quote for Your Current Phone</h3>
+            <div class="form-group">
+              <label>Select Your Brand</label>
+              <select id="exBrand" class="form-control">
+                <option value="Apple">Apple iPhone</option>
+                <option value="Samsung">Samsung Galaxy</option>
+                <option value="OnePlus">OnePlus</option>
+                <option value="Google Pixel">Google Pixel</option>
+                <option value="Vivo">Vivo / iQOO</option>
+                <option value="Oppo">Oppo / Realme / Redmi</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Device Tier / Age</label>
+              <select id="exTier" class="form-control">
+                <option value="42000">Flagship (Less than 1 Year Old)</option>
+                <option value="26000">Flagship (1 - 2 Years Old)</option>
+                <option value="15000">Mid-Range (Less than 1.5 Years Old)</option>
+                <option value="7500">Budget / Older than 2 Years</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Physical & Screen Condition</label>
+              <select id="exCondition" class="form-control">
+                <option value="1.0">Flawless (No scratches, box & bill available)</option>
+                <option value="0.82">Good (Light usage marks, 100% working)</option>
+                <option value="0.55">Fair (Minor dents or battery below 80%)</option>
+                <option value="0.30">Cracked Screen / Body Damage</option>
+              </select>
+            </div>
+            <button id="calcExchangeBtn" class="btn btn-gold">Calculate Instant Exchange Value</button>
+          </div>
+          <div class="exchange-result-side">
+            <span class="eyebrow">ESTIMATED TRADE-IN BONUS</span>
+            <h2 id="exchangeEstimateValue" class="gold-text">₹42,000</h2>
+            <p>Includes <strong>₹3,000 SmartZone Loyalty Upgrade Bonus</strong> when upgrading to any flagship smartphone.</p>
+            <a id="exchangeWhatsappLink" href="https://wa.me/919876543210?text=Hi%20SmartZone,%20I%20want%20to%20exchange%20my%20old%20phone." target="_blank" class="btn btn-whatsapp mt-20">
+              <i class="fa-brands fa-whatsapp"></i> Lock This Price on WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. ABOUT US & CUSTOMER REVIEWS -->
+    <section id="view-about" class="page-view hidden">
+      <div class="container section-block">
+        <div class="about-grid">
+          <div>
+            <span class="eyebrow">OUR HERITAGE</span>
+            <h2>Redefining Mobile Retail Since 2016</h2>
+            <p class="mt-20">SmartZone was founded with a singular mission: to bring boutique transparency to smartphone retail. Whether you are unboxing a sealed flagship or investing in a certified pre-owned device, every serial number is verified, every battery is stress-tested, and every customer receives lifetime technical support.</p>
+            <div class="stats-row mt-20">
+              <div class="stat-box"><h3>45,000+</h3><span>Happy Customers</span></div>
+              <div class="stat-box"><h3>4.9/5</h3><span>Google Store Rating</span></div>
+              <div class="stat-box"><h3>32-Point</h3><span>Refurbish QC Protocol</span></div>
+            </div>
+          </div>
+          <div class="about-image-card">
+            <img src="https://images.unsplash.com/photo-1556656793-08538906a9f8?auto=format&fit=crop&w=800&q=80" alt="SmartZone Mobile Store" />
+          </div>
+        </div>
+
+        <div class="section-header mt-40">
+          <div>
+            <span class="eyebrow">VERIFIED BUYERS</span>
+            <h3>Customer Reviews</h3>
+          </div>
+        </div>
+        <div class="reviews-grid">
+          <div class="review-card">
+            <div class="stars">★★★★★</div>
+            <p>"Bought a Certified Grade A+ iPhone 15 Pro Max from SmartZone. Battery health was 98% and not a single scratch. Saved ₹28,000 compared to retail!"</p>
+            <strong>— Aarav Mehta, Verified Buyer</strong>
+          </div>
+          <div class="review-card">
+            <div class="stars">★★★★★</div>
+            <p>"Their WhatsApp team helped me transfer 250GB of WhatsApp chats from my old Samsung to OnePlus 12 in 30 minutes at their store."</p>
+            <strong>— Priya Nair, Verified Buyer</strong>
+          </div>
+          <div class="review-card">
+            <div class="stars">★★★★★</div>
+            <p>"Got my Pixel 8 Pro screen replaced in under an hour. Genuine display with fingerprint sensor working seamlessly."</p>
+            <strong>— Rohan Deshmukh, Verified Buyer</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. CONTACT US, FAQ & STORE POLICIES -->
+    <section id="view-contact" class="page-view hidden">
+      <div class="container section-block">
+        <div class="contact-layout">
+          <div>
+            <span class="eyebrow">CONCIERGE DESK</span>
+            <h2>Contact Us & Store Location</h2>
+            <p class="mt-20"><i class="fa-solid fa-location-dot gold-text"></i> <strong>Flagship Store:</strong> 104 Goldcrest Boulevard, CG Road, Ahmedabad, Gujarat 380009</p>
+            <p class="mt-10"><i class="fa-solid fa-phone gold-text"></i> <strong>Sales & Support:</strong> +91 98765 43210</p>
+            <p class="mt-10"><i class="fa-solid fa-envelope gold-text"></i> <strong>Email:</strong> concierge@smartzone.in</p>
+            <p class="mt-10"><i class="fa-solid fa-clock gold-text"></i> <strong>Hours:</strong> Mon – Sun: 10:30 AM – 9:30 PM</p>
+
+            <form id="contactForm" class="mt-20">
+              <input type="text" class="form-control mb-10" placeholder="Your Name" required />
+              <input type="email" class="form-control mb-10" placeholder="Your Email" required />
+              <textarea class="form-control mb-10" rows="4" placeholder="How can our mobile specialists assist you?" required></textarea>
+              <button type="submit" class="btn btn-gold">Send Message</button>
+            </form>
+          </div>
+
+          <div>
+            <span class="eyebrow">HELP CENTER & POLICIES</span>
+            <h3>Frequently Asked Questions & Policies</h3>
+            <div class="faq-list mt-20">
+              <details open class="faq-item">
+                <summary>What warranty comes with Second Hand & Refurbished Mobiles?</summary>
+                <p>All Refurbished Mobiles carry a comprehensive 12-Month SmartZone Gold Hardware Warranty. Second Hand units carry a 6-Month Warranty covering motherboard, display touch, camera, and speaker functionality.</p>
+              </details>
+              <details class="faq-item">
+                <summary>Are all new smartphones 100% sealed with brand warranty?</summary>
+                <p>Yes. Every new mobile includes a GST tax invoice and activates official 1-year manufacturer warranty across Apple, Samsung, OnePlus, Vivo, Oppo, Xiaomi, Realme, Motorola, iQOO, Nothing, and Google service centers.</p>
+              </details>
+              <details class="faq-item">
+                <summary>Return, Replacement & Privacy Policy</summary>
+                <p><strong>7-Day Replacement Policy:</strong> Defective units or mismatched pre-owned grades qualify for a 7-day hassle-free replacement. <strong>Privacy Policy:</strong> Customer contact and order details are strictly used for fulfillment and never shared with third-party advertisers.</p>
+              </details>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. ADMIN DASHBOARD -->
+    <section id="view-admin" class="page-view hidden">
+      <div class="container section-block">
+        <!-- Admin Login Box -->
+        <div id="adminLoginBox" class="admin-login-card">
+          <span class="eyebrow">RESTRICTED ACCESS</span>
+          <h2>SmartZone Manager Login</h2>
+          <p class="muted-text">Demo Credentials — User: <strong>admin</strong> | Pass: <strong>smartzone2026</strong></p>
+          <form id="adminLoginForm" class="mt-20">
+            <input type="text" id="adminUser" class="form-control mb-10" placeholder="Username (admin)" required />
+            <input type="password" id="adminPass" class="form-control mb-10" placeholder="Password (smartzone2026)" required />
+            <button type="submit" class="btn btn-gold w-100">Access Admin Dashboard</button>
+          </form>
+          <div class="tech-disclaimer mt-20">
+            <i class="fa-solid fa-circle-info gold-text"></i> <strong>Technical Note:</strong> This frontend demo uses client-side session state and <code>localStorage</code>. Production deployments require server-side authentication (JWT/OAuth) and a secure database.
+          </div>
+        </div>
+
+        <!-- Authenticated Admin Workspace -->
+        <div id="adminWorkspace" class="hidden">
+          <div class="admin-header-bar">
+            <div>
+              <span class="eyebrow">INVENTORY & ORDER CONTROL</span>
+              <h2>SmartZone Admin Dashboard</h2>
+            </div>
+            <div class="admin-top-actions">
+              <button id="resetDemoDataBtn" class="btn btn-outline-gold">Reset Default Catalog</button>
+              <button id="adminLogoutBtn" class="btn btn-danger">Logout</button>
+            </div>
+          </div>
+
+          <div class="tech-disclaimer mb-20">
+            <i class="fa-solid fa-database gold-text"></i> <strong>System Architecture Notice:</strong> Products added, edited, or deleted here update your live storefront immediately via browser <code>localStorage</code>. Real multi-user inventory sync, cloud image storage, payment capture, and permanent order management require a backend API & database.
+          </div>
+
+          <!-- Admin Sub-Tabs -->
+          <div class="filter-tabs">
+            <button class="tab-btn active" data-admin-tab="products">Manage Products (<span id="adminProdCount">0</span>)</button>
+            <button class="tab-btn" data-admin-tab="add-product" id="adminAddTabBtn">+ Add / Edit Product</button>
+            <button class="tab-btn" data-admin-tab="orders">Customer Order Enquiries (<span id="adminOrderCount">0</span>)</button>
+          </div>
+
+          <!-- Admin Tab 1: Products Table -->
+          <div id="adminTab-products" class="admin-tab-panel">
+            <div class="table-responsive">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Image</th>
+                    <th>Product Name</th>
+                    <th>Brand</th>
+                    <th>Category</th>
+                    <th>Original Price</th>
+                    <th>Discounted Price (Quick Edit)</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="adminProductsTbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Admin Tab 2: Add / Edit Product Form -->
+          <div id="adminTab-add-product" class="admin-tab-panel hidden">
+            <div class="form-panel">
+              <h3 id="adminFormTitle">Add New Product to Storefront</h3>
+              <form id="adminProductForm" class="grid-form mt-20">
+                <input type="hidden" id="editProdId" />
+                <div>
+                  <label>Product Name *</label>
+                  <input type="text" id="prodName" class="form-control" placeholder="e.g., iPhone 16 Pro Max" required />
+                </div>
+                <div>
+                  <label>Brand *</label>
+                  <select id="prodBrand" class="form-control" required></select>
+                </div>
+                <div>
+                  <label>Category *</label>
+                  <select id="prodCategory" class="form-control" required></select>
+                </div>
+                <div>
+                  <label>Original MRP (₹) *</label>
+                  <input type="number" id="prodOrigPrice" class="form-control" placeholder="144900" required />
+                </div>
+                <div>
+                  <label>Selling / Discounted Price (₹) *</label>
+                  <input type="number" id="prodDiscPrice" class="form-control" placeholder="134900" required />
+                </div>
+                <div>
+                  <label>Customer Rating (1.0 - 5.0)</label>
+                  <input type="number" step="0.1" min="1" max="5" id="prodRating" class="form-control" value="4.8" />
+                </div>
+                <div>
+                  <label>Product Image URL or Upload File</label>
+                  <input type="text" id="prodImageUrl" class="form-control mb-10" placeholder="https://images.unsplash.com/..." />
+                  <input type="file" id="prodImageFile" accept="image/*" class="form-control" />
+                </div>
+                <div>
+                  <label>RAM & Storage</label>
+                  <input type="text" id="prodRamStorage" class="form-control" placeholder="8GB RAM | 256GB Storage" />
+                </div>
+                <div>
+                  <label>Processor</label>
+                  <input type="text" id="prodProcessor" class="form-control" placeholder="Apple A18 Pro / Snapdragon 8 Gen 3" />
+                </div>
+                <div>
+                  <label>Camera Setup</label>
+                  <input type="text" id="prodCamera" class="form-control" placeholder="48MP Main + 48MP UltraWide + 12MP 5x" />
+                </div>
+                <div>
+                  <label>Battery & Charging</label>
+                  <input type="text" id="prodBattery" class="form-control" placeholder="4685 mAh • 40W Fast Charge" />
+                </div>
+                <div>
+                  <label>Available Colors (comma separated)</label>
+                  <input type="text" id="prodColors" class="form-control" placeholder="Desert Titanium, Black Titanium" />
+                </div>
+                <div>
+                  <label>Pre-Owned Condition (Optional)</label>
+                  <input type="text" id="prodCondition" class="form-control" placeholder="Brand New Sealed OR Grade A+ Superb" />
+                </div>
+                <div>
+                  <label>Battery Health & Warranty</label>
+                  <input type="text" id="prodWarranty" class="form-control" placeholder="100% Health • 1 Year Brand Warranty" />
+                </div>
+                <div class="full-span">
+                  <label>Product Description</label>
+                  <textarea id="prodDesc" class="form-control" rows="3" placeholder="Detailed overview..."></textarea>
+                </div>
+                <div class="full-span">
+                  <button type="submit" class="btn btn-gold">Save Product to Catalog</button>
+                  <button type="button" id="cancelEditBtn" class="btn btn-outline-gold hidden">Cancel Edit</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- Admin Tab 3: Orders -->
+          <div id="adminTab-orders" class="admin-tab-panel hidden">
+            <div class="table-responsive">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Order Ref</th>
+                    <th>Customer</th>
+                    <th>Items</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                    <th>Update Status</th>
+                  </tr>
+                </thead>
+                <tbody id="adminOrdersTbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== SLIDE-OVER DRAWERS & MODALS ==================== -->
+
+  <!-- Cart Drawer -->
+  <div id="cartDrawer" class="drawer hidden">
+    <div class="drawer-backdrop" data-close-drawer="cartDrawer"></div>
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <h3><i class="fa-solid fa-bag-shopping gold-text"></i> Your Shopping Bag</h3>
+        <button class="close-btn" data-close-drawer="cartDrawer"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="drawer-body" id="cartItemsContainer"></div>
+      <div class="drawer-footer" id="cartFooter">
+        <div class="cart-summary-row">
+          <span>Subtotal</span>
+          <strong id="cartSubtotal" class="gold-text">₹0</strong>
+        </div>
+        <button id="proceedCheckoutBtn" class="btn btn-gold w-100 mb-10">Proceed to Order Summary</button>
+        <button id="whatsappCartOrderBtn" class="btn btn-whatsapp w-100"><i class="fa-brands fa-whatsapp"></i> Order Bag via WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wishlist Drawer -->
+  <div id="wishlistDrawer" class="drawer hidden">
+    <div class="drawer-backdrop" data-close-drawer="wishlistDrawer"></div>
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <h3><i class="fa-solid fa-heart gold-text"></i> Saved Wishlist</h3>
+        <button class="close-btn" data-close-drawer="wishlistDrawer"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="drawer-body" id="wishlistItemsContainer"></div>
+    </div>
+  </div>
+
+  <!-- Compare Modal -->
+  <div id="compareModal" class="modal hidden">
+    <div class="modal-backdrop" data-close-modal="compareModal"></div>
+    <div class="modal-content large-modal">
+      <div class="drawer-header">
+        <h3><i class="fa-solid fa-code-compare gold-text"></i> Side-by-Side Specification Comparison</h3>
+        <button class="close-btn" data-close-modal="compareModal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body" id="compareTableContainer"></div>
+    </div>
+  </div>
+
+  <!-- Checkout Review Modal (Honest Frontend Simulation) -->
+  <div id="checkoutModal" class="modal hidden">
+    <div class="modal-backdrop" data-close-modal="checkoutModal"></div>
+    <div class="modal-content">
+      <div class="drawer-header">
+        <h3><i class="fa-solid fa-shield-check gold-text"></i> Order Review & Reservation</h3>
+        <button class="close-btn" data-close-modal="checkoutModal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="tech-disclaimer mb-20">
+          <i class="fa-solid fa-circle-exclamation gold-text"></i> <strong>Frontend Demo Notice:</strong> Online payment gateways (Razorpay/Stripe) and server order persistence require a live backend. Submitting below saves a local order preview in your browser and lets you send your finalized order directly to SmartZone via WhatsApp.
+        </div>
+        <form id="checkoutForm">
+          <input type="text" id="chkName" class="form-control mb-10" placeholder="Full Delivery Name *" required />
+          <input type="tel" id="chkPhone" class="form-control mb-10" placeholder="Mobile / WhatsApp Number *" required />
+          <textarea id="chkAddress" class="form-control mb-10" rows="2" placeholder="Complete Delivery Address & Pincode *" required></textarea>
+          <select id="chkMethod" class="form-control mb-10">
+            <option value="Store Pickup / Pay on Delivery">Store Pickup / Pay at SmartZone</option>
+            <option value="WhatsApp Instant Confirmation">Confirm & Pay via WhatsApp Link</option>
+          </select>
+          <div id="checkoutSummaryBox" class="checkout-summary-box mb-10"></div>
+          <button type="submit" class="btn btn-gold w-100">Generate Order Ticket & Send via WhatsApp</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Floating WhatsApp Concierge -->
+  <a href="https://wa.me/919876543210?text=Hello%20SmartZone,%20I%20need%20assistance%20choosing%20a%20device." target="_blank" class="floating-whatsapp" title="Chat on WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <!-- Footer -->
+  <footer class="main-footer">
+    <div class="container footer-grid">
+      <div>
+        <h3 class="gold-text">SMARTZONE</h3>
+        <p class="mt-10">Flagship smartphones, 32-point certified refurbished devices, express micro-soldering repair lab, and genuine mobile accessories.</p>
+      </div>
+      <div>
+        <h4>Top Brands</h4>
+        <ul class="footer-links">
+          <li><a href="#" data-filter-brand="Apple">Apple iPhone</a></li>
+          <li><a href="#" data-filter-brand="Samsung">Samsung Galaxy</a></li>
+          <li><a href="#" data-filter-brand="OnePlus">OnePlus</a></li>
+          <li><a href="#" data-filter-brand="Google Pixel">Google Pixel</a></li>
+          <li><a href="#" data-filter-brand="Nothing">Nothing & iQOO</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Customer Care</h4>
+        <ul class="footer-links">
+          <li><a href="#" data-nav="preowned">Certified Refurbished</a></li>
+          <li><a href="#" data-nav="services">Mobile Repair Lab</a></li>
+          <li><a href="#" data-nav="exchange">Exchange Calculator</a></li>
+          <li><a href="#" data-nav="contact">Warranty & Return Policy</a></li>
+          <li><a href="#" data-nav="admin">Admin Dashboard</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <span>© 2026 SmartZone Mobile Store. All Rights Reserved.</span>
+        <span>Frontend Showcase • Powered by HTML5, CSS3 & Vanilla JS</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
